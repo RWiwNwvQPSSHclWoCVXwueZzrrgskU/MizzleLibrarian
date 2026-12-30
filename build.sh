@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds "Name Fixer.app" (and Name Fixer.zip for sharing) next to this script.
+# Builds "Mizzle Librarian.app" (and Mizzle Librarian.zip for sharing) next to this script.
 # Needs the Xcode command line tools: xcode-select --install
 #
 # Add --no-open to build without opening the app afterwards.
@@ -7,11 +7,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP_NAME="Name Fixer"
-EXEC_NAME="NameFixer"
-BUNDLE_ID="local.name-fixer"
-SOURCES=(Core.swift App.swift)
-VERSION="1.2"
+APP_NAME="Mizzle Librarian"
+EXEC_NAME="MizzleLibrarian"
+BUNDLE_ID="local.mizzle-librarian"
+SOURCES=(Names.swift Songs.swift Checks.swift Cue.swift Split.swift Lists.swift Playing.swift Model.swift NameFixer.swift App.swift)
+VERSION="2.1.0"
 MIN_MACOS="13.0"
 ARCHS=(arm64 x86_64)
 
@@ -73,7 +73,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleVersion</key><string>$VERSION</string>
     <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSRemovableVolumesUsageDescription</key><string>To check file names on the drive you choose, and rename the ones you approve.</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+    <key>NSRemovableVolumesUsageDescription</key><string>To look through the music on the drive you choose.</string>
 </dict>
 </plist>
 PLIST
